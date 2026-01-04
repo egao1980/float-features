@@ -1,11 +1,10 @@
 (in-package #:cl-user)
 
-(defpackage #:float-features-tests
-  (:nicknames #:org.shirakumo.float-features-tests)
+(defpackage #:float-features/tests
+  (:nicknames #:org.shirakumo.float-features.tests)
   (:use #:cl))
 
-;;; to run (parachute:test :float-features-tests)
-(in-package #:float-features-tests)
+(in-package #:org.shirakumo.float-features.tests)
 
 (parachute:define-test float-features-divide-by-fp-zero-trapped
     :compile-at :compile-time

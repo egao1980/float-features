@@ -1,0 +1,17 @@
+when:
+  event: [push]
+matrix:
+  LISP:
+    - ccl
+    - clasp
+    - clisp
+    - cmucl
+    - ecl
+    - sbcl
+steps:
+  run:
+    image: shinmera/parachute:latest
+    pull: true
+    settings:
+      systems: float-features/tests
+      implementation: ${LISP}
