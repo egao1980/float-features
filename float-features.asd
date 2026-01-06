@@ -20,7 +20,7 @@
   :author "Yukari Hafner <shinmera@tymoon.eu>"
   :maintainer "Yukari Hafner <shinmera@tymoon.eu>"
   :description "Tests for Float Features"
-  :perform (asdf:test-op (op c) (uiop:symbol-call :parachute :test :float-features-tests))
+  :perform (asdf:test-op (op c) (uiop:symbol-call :parachute :test :float-features/tests))
   :homepage "https://shinmera.com/project/float-features"
   :serial T
   :components ((:file "test-float-features"))

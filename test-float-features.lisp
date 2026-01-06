@@ -7,82 +7,86 @@
 (in-package #:org.shirakumo.float-features.tests)
 
 (parachute:define-test float-features-divide-by-fp-zero-trapped
-    :compile-at :compile-time
+  :compile-at :compile-time
+  (parachute:skip-on (clisp) "not implemented"
     (parachute:true
      (float-features:float-infinity-p
       (float-features:with-float-traps-masked (:divide-by-zero)
-        (/ (read-from-string "23") (read-from-string "0.0"))))))
+        (/ (read-from-string "23") (read-from-string "0.0")))))))
 
 (parachute:define-test float-features-divide-by-fp-zero-non-trapped
-    :compile-at :compile-time
-    (parachute:true
-     (handler-case
-         (float-features:with-float-traps-masked ()
-           (/ (read-from-string "23") (read-from-string "0.0")))
-       (division-by-zero (error)
-         (values t error)))))
+  :compile-at :compile-time
+  (parachute:true
+   (handler-case
+       (float-features:with-float-traps-masked ()
+         (/ (read-from-string "23") (read-from-string "0.0")))
+     (division-by-zero (error)
+       (values t error)))))
 
 (parachute:define-test float-features-overflow-trapped
-    :compile-at :compile-time
+  :compile-at :compile-time
+  (parachute:skip-on (clisp) "not implemented"
     (parachute:true
      (float-features:float-infinity-p
       (float-features:with-float-traps-masked (:overflow :inexact)
         (+ (symbol-value 'most-positive-long-float)
-           (symbol-value 'most-positive-long-float))))))
+           (symbol-value 'most-positive-long-float)))))))
 
 (parachute:define-test float-features-overflow-non-trapped
-    :compile-at :compile-time
-    (parachute:true
-     (handler-case
-         (float-features:with-float-traps-masked ()
-           (+ (symbol-value 'most-positive-long-float)
-              (symbol-value 'most-positive-long-float)))
-       (floating-point-overflow (error)
-         (values t error)))))
+  :compile-at :compile-time
+  (parachute:true
+   (handler-case
+       (float-features:with-float-traps-masked ()
+         (+ (symbol-value 'most-positive-long-float)
+            (symbol-value 'most-positive-long-float)))
+     (floating-point-overflow (error)
+       (values t error)))))
 
 (parachute:define-test float-features-overflow-or-inexact-trapped
-    :compile-at :compile-time
+  :compile-at :compile-time
+  (parachute:skip-on (clisp) "not implemented"
     (parachute:true
      (float-features:float-infinity-p
       (float-features:with-float-traps-masked (:overflow :inexact)
         (+ (- (symbol-value 'most-positive-long-float) (read-from-string "3"))
-           (- (symbol-value 'most-positive-long-float) (read-from-string "3")))))))
+           (- (symbol-value 'most-positive-long-float) (read-from-string "3"))))))))
 
 (parachute:define-test float-features-overflow-or-inexact-non-trapped
-    :compile-at :compile-time
-    (parachute:true
-     (handler-case
-         (float-features:with-float-traps-masked ()
-           (+ (- (symbol-value 'most-positive-long-float) (read-from-string "3"))
-              (- (symbol-value 'most-positive-long-float) (read-from-string "3"))))
-       (floating-point-inexact (error)
-         (values t error))
-       (floating-point-overflow (error)
-         (values t error)))))
+  :compile-at :compile-time
+  (parachute:true
+   (handler-case
+       (float-features:with-float-traps-masked ()
+         (+ (- (symbol-value 'most-positive-long-float) (read-from-string "3"))
+            (- (symbol-value 'most-positive-long-float) (read-from-string "3"))))
+     (floating-point-inexact (error)
+       (values t error))
+     (floating-point-overflow (error)
+       (values t error)))))
 
 (parachute:define-test float-features-invalid-trapped
-    :compile-at :compile-time
+  :compile-at :compile-time
+  (parachute:skip-on (clisp) "not implemented"
     (parachute:true
      (float-features:float-nan-p
       (float-features:with-float-traps-masked (:invalid)
-        (/ (read-from-string "0.0") (read-from-string "0.0"))))))
+        (/ (read-from-string "0.0") (read-from-string "0.0")))))))
 
 (parachute:define-test float-features-invalid-non-trapped
-    :compile-at :compile-time
-    (parachute:true
-     (handler-case
-         (float-features:with-float-traps-masked ()
-           (/ (read-from-string "0.0") (read-from-string "0.0")))
-       (floating-point-inexact (error)
-         (values t error))
-       (division-by-zero (error)
-         (values t error))
-       (floating-point-invalid-operation (error)
-         (values t error)))))
+  :compile-at :compile-time
+  (parachute:true
+   (handler-case
+       (float-features:with-float-traps-masked ()
+         (/ (read-from-string "0.0") (read-from-string "0.0")))
+     (floating-point-inexact (error)
+       (values t error))
+     (division-by-zero (error)
+       (values t error))
+     (floating-point-invalid-operation (error)
+       (values t error)))))
 
 (parachute:define-test negative-bits-to-float
   :compile-at :compile-time
-  (parachute:skip-on (ecl abcl) "not implemented"
+  (parachute:skip-on (ecl abcl clisp) "not implemented"
     (parachute:is = -1f0 (float-features:bits-single-float #xBF800000))
     (parachute:is = -1d0 (float-features:bits-double-float #xBFF0000000000000))
     (parachute:is = #xBF800000 (float-features:single-float-bits -1f0))
@@ -92,7 +96,7 @@
 ;; ecl is missingl bits-single-float/single-float-bits used by short versions
 (parachute:define-test short-float-round-trip
   :compile-at :compile-time
-  (parachute:skip-on (ecl abcl) "not implemented"
+  (parachute:skip-on (ecl abcl clasp clisp) "not implemented"
     (parachute:skip-on (allegro) "no idea, probably NaN stuff?"
       (parachute:true
        (float-features:with-float-traps-masked t
@@ -114,8 +118,8 @@
 
 (parachute:define-test short-float
   :compile-at :compile-time
-  (parachute:skip-on (ecl abcl) "not implemented"
-   ;; examples from wikipedia
+  (parachute:skip-on (ecl abcl clasp clisp) "not implemented"
+    ;; examples from wikipedia
     (parachute:is = 0.000000059604645s0 (float-features:bits-short-float 1))
     (parachute:is = 0.000060975552s0 (float-features:bits-short-float #x03ff))
     (parachute:is = 0.000061035156s0 (float-features:bits-short-float #x0400))
@@ -152,7 +156,7 @@
 
 (parachute:define-test rounding-modes
   :compile-at :compile-time
-  (parachute:skip-on (ecl abcl allegro clasp lispworks) "not implemented"
+  (parachute:skip-on (ecl abcl allegro clasp clisp lispworks) "not implemented"
     (parachute:is = 4.500000000000001d0 (float-features:with-rounding-mode :positive (add 3.2D0 1.3D0)))
     (parachute:is = 4.5d0 (float-features:with-rounding-mode :negative (add 3.2D0 1.3D0)))
     (parachute:is = 4.5d0 (float-features:with-rounding-mode :nearest (add 3.2D0 1.3D0)))

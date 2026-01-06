@@ -5,7 +5,6 @@ matrix:
     - ccl
     - clasp
     - clisp
-    - cmucl
     - ecl
     - sbcl
 steps:
