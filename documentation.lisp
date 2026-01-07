@@ -15,7 +15,7 @@ Supported on:
 * SBCL
 
 Defaults to MOST-POSITIVE-SHORT-FLOAT on unsupported implementations.")
-  
+
   (variable short-float-negative-infinity
     "The negative infinity for short-floats.
 
@@ -57,7 +57,7 @@ Supported on:
 * SBCL
 
 Defaults to MOST-POSITIVE-SINGLE-FLOAT on unsupported implementations.")
-  
+
   (variable single-float-negative-infinity
     "The negative infinity for single-floats.
 
@@ -100,7 +100,7 @@ Supported on:
 * SBCL
 
 Defaults to MOST-POSITIVE-DOUBLE-FLOAT on unsupported implementations.")
-  
+
   (variable double-float-negative-infinity
     "The negative infinity for double-floats.
 
@@ -141,7 +141,7 @@ Supported on:
 * SBCL
 
 Defaults to MOST-POSITIVE-LONG-FLOAT on unsupported implementations.")
-  
+
   (variable long-float-negative-infinity
     "The negative infinity for long-floats.
 
@@ -166,7 +166,7 @@ To test if a number is a NaN, use FLOAT-NAN-P.
 It is supported on implementations which support BITS-LONG-FLOAT.
 
 Defaults to MOST-POSITIVE-LONG-FLOAT on unsupported implementations.")
-  
+
   (function float-infinity-p
     "Returns T if the given float is an infinity, NIL otherwise.
 
@@ -182,7 +182,7 @@ Supported on:
 
 Defaults to comparing against the individual constants on unsupported
 implementations.")
-  
+
   (function float-nan-p
     "Returns T if the given float is in not-a-number state, NIL otherwise.
 
@@ -197,7 +197,7 @@ Supported on:
 * SBCL
 
 Defaults to returning NIL on unsupported implementations.")
-  
+
   (function with-float-traps-masked
     "Attempts to mask the given floating point traps.
 
@@ -210,7 +210,7 @@ The following traps are recognised:
   :underflow
   :overflow
   :inexact
-  :invalid 
+  :invalid
   :divide-by-zero
   :denormalized-operand
 
@@ -276,7 +276,7 @@ infinities. All values returned by bits-short-float should convert
 back to the same bits.
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function single-float-bits
     "Returns the bit representation of the single-float as an (unsigned-byte 32).
 
@@ -291,7 +291,7 @@ Supported on:
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function double-float-bits
     "Returns the bit representation of the double-float as an (unsigned-byte 64).
 
@@ -306,14 +306,14 @@ Supported on:
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function long-float-bits
     "Returns the bit representation of the long-float as an (unsigned-byte 128).
 
 Supported on:
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function bits-short-float
     "Encodes the (unsigned-byte 16) bit representation into a native short-float.
 
@@ -329,7 +329,7 @@ Supported (with 32bit short-float = single-float) on:
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function bits-single-float
     "Encodes the (unsigned-byte 32) bit representation into a native single-float.
 
@@ -344,7 +344,7 @@ Supported on:
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function bits-double-float
     "Encodes the (unsigned-byte 64) bit representation into a native double-float.
 
@@ -359,10 +359,182 @@ Supported on:
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
-  
+
   (function bits-long-float
     "Encodes the (unsigned-byte 128) bit representation into a native long-float.
 
 Supported on:
 
-Defaults to signalling an error on unsupported implementations."))
+Defaults to signalling an error on unsupported implementations.")
+
+  (function fields-short-float
+    "Encodes the fields representation into a native short-float
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23 < Almost always this
+    64 |       10 |       52
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:16-BIT-SHORT-FLOATS .
+
+See BITS-SHORT-FLOAT")
+
+  (function fields-single-float
+    "Encodes the fields representation into a native single-float
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23 < Almost always this
+    64 |       10 |       52
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:32-BIT-SINGLE-FLOATS .
+
+See BITS-SINGLE-FLOAT")
+
+  (function fields-double-float
+    "Encodes the fields representation into a native double-float
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23
+    64 |       10 |       52  < Almost always this
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:64-BIT-DOUBLE-FLOATS .
+
+See BITS-DOUBLE-FLOAT")
+
+  (function fields-long-float
+    "Encodes the fields representation into a native long-float
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23
+    64 |       10 |       52 < Almost always this
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:128-BIT-LONG-FLOATS .
+
+See BITS-LONG-FLOAT")
+
+  (function short-float-fields
+    "Decodes the fields representation from a native short-float.
+
+The fields are returned as multiple values in order of:
+  MANTISSA (unsigned-byte)
+  EXPONENT (signed-byte)
+  SIGN     (+1 or -1)
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23 < Almost always this
+    64 |       10 |       52
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:16-BIT-SHORT-FLOATS .
+
+See SHORT-FLOAT-BITS")
+
+  (function single-float-fields
+    "Decodes the fields representation from a native single-float.
+
+The fields are returned as multiple values in order of:
+  MANTISSA (unsigned-byte)
+  EXPONENT (signed-byte)
+  SIGN     (+1 or -1)
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23 < Almost always this
+    64 |       10 |       52
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:32-BIT-SINGLE-FLOATS .
+
+See SINGLE-FLOAT-BITS")
+
+  (function double-float-fields
+    "Decodes the fields representation from a native double-float.
+
+The fields are returned as multiple values in order of:
+  MANTISSA (unsigned-byte)
+  EXPONENT (signed-byte)
+  SIGN     (+1 or -1)
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23
+    64 |       10 |       52  < Almost always this
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:64-BIT-DOUBLE-FLOATS .
+
+See DOUBLE-FLOAT-BITS")
+
+  (function long-float-fields
+    "Decodes the fields representation from a native long-float.
+
+The fields are returned as multiple values in order of:
+  MANTISSA (unsigned-byte)
+  EXPONENT (signed-byte)
+  SIGN     (+1 or -1)
+
+The size of the fields depends on the actual size of the type, as
+follows for standard IEEE floating point numbers:
+
+  TYPE | EXPONENT | MANTISSA
+    16 |        4 |       10
+    32 |        7 |       23
+    64 |       10 |       52 < Almost always this
+   128 |       14 |      112
+   256 |       18 |      236
+
+In order to reliably know the size of the fields at compile-time,
+please make use of the bittage feature flags, such as
+:128-BIT-LONG-FLOATS .
+
+See LONG-FLOAT-BITS"))
