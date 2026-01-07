@@ -458,15 +458,23 @@
 
 (defmacro define-float-field-funs (type max)
   (let* ((exponent (round (log (log (eval max) 2) 2)))
-         (mantissa (ecase exponent
+         (mantissa (case exponent
                      (4 10)
                      (7 23)
                      (10 52)
                      (14 112)
                      (18 236))))
-    `(progn
-       (define-float-decoder ,type ,mantissa ,exponent)
-       (define-float-encoder ,type ,mantissa ,exponent))))
+    (if mantissa
+        `(progn
+           (define-float-decoder ,type ,mantissa ,exponent)
+           (define-float-encoder ,type ,mantissa ,exponent))
+        `(progn
+           (defun ,(intern (format NIL "~a-~a" (string :fields) (string type))) (mantissa exponent sign)
+             (declare (ignore mantissa exponent sign))
+             (error "Implementation not supported."))
+           (defun ,(intern (format NIL "~a-~a" (string type) (string :fields))) (float)
+             (declare (ignore float))
+             (error "Implementation not supported."))))))
 
 (define-float-field-funs short-float most-positive-short-float)
 (define-float-field-funs single-float most-positive-single-float)
