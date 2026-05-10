@@ -130,36 +130,37 @@
 (defmacro with-rounding-mode (mode &body body)
   #+(or ccl cmucl mezzano sbcl)
   (let ((previous (gensym "PREVIOUS"))
-        (mode #+ccl
-              (case mode
-                    (:nearest :nearest)
-                    (:positive :positive)
-                    (:negative :negative)
-                    (:zero :zero))
+        (mode-sym (gensym "MODE")))
+    `(let* ((,mode-sym #+ccl
+              (case ,mode
+                (:nearest :nearest)
+                (:positive :positive)
+                (:negative :negative)
+                (:zero :zero))
               #+(or cmucl sbcl mezzano)
-              (case mode
-                    (:nearest :nearest)
-                    (:positive :positive-infinity)
-                    (:negative :negative-infinity)
-                    (:zero :zero))))
-    `(let ((,previous #+ccl
-                      (ccl:get-fpu-mode :rounding-mode)
-                      #+cmucl
-                      (getf (extensions:get-floating-point-modes) :rounding-mode)
-                      #+mezzano
-                      (getf (mezzano.runtime::get-fpu-mode) :rounding-mode)
-                      #+sbcl
-                      (getf (sb-int:get-floating-point-modes) :rounding-mode)))
+              (case ,mode
+                (:nearest :nearest)
+                (:positive :positive-infinity)
+                (:negative :negative-infinity)
+                (:zero :zero)))
+            (,previous #+ccl
+              (ccl:get-fpu-mode :rounding-mode)
+              #+cmucl
+              (getf (extensions:get-floating-point-modes) :rounding-mode)
+              #+mezzano
+              (getf (mezzano.runtime::get-fpu-mode) :rounding-mode)
+              #+sbcl
+              (getf (sb-int:get-floating-point-modes) :rounding-mode)))
        (unwind-protect
             (progn
               #+ccl
-              (ccl:set-fpu-mode :rounding-mode ,mode)
+              (ccl:set-fpu-mode :rounding-mode ,mode-sym)
               #+cmucl
-              (extensions:set-floating-point-modes :rounding-mode ,mode)
+              (extensions:set-floating-point-modes :rounding-mode ,mode-sym)
               #+mezzano
-              (mezzano.runtime::set-fpu-mode :rounding-mode ,mode)
+              (mezzano.runtime::set-fpu-mode :rounding-mode ,mode-sym)
               #+sbcl
-              (sb-int:set-floating-point-modes :rounding-mode ,mode)
+              (sb-int:set-floating-point-modes :rounding-mode ,mode-sym)
               NIL ,@body)
          #+ccl
          (ccl:set-fpu-mode :rounding-mode ,previous)
