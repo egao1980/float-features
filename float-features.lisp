@@ -128,10 +128,10 @@
     `(progn ,@body)))
 
 (defmacro with-rounding-mode (mode &body body)
-  #+(or ccl cmucl mezzano sbcl)
+  #+(or ccl cmucl mezzano sbcl lispworks)
   (let ((previous (gensym "PREVIOUS"))
         (mode-sym (gensym "MODE")))
-    `(let* ((,mode-sym #+ccl
+    `(let* ((,mode-sym #+(or ccl lispworks)
               (case ,mode
                 (:nearest :nearest)
                 (:positive :positive)
@@ -149,6 +149,7 @@
               (getf (extensions:get-floating-point-modes) :rounding-mode)
               #+mezzano
               (getf (mezzano.runtime::get-fpu-mode) :rounding-mode)
+              #+lispworks system::*default-rounding-mode*
               #+sbcl
               (getf (sb-int:get-floating-point-modes) :rounding-mode)))
        (unwind-protect
@@ -161,6 +162,8 @@
               (mezzano.runtime::set-fpu-mode :rounding-mode ,mode-sym)
               #+sbcl
               (sb-int:set-floating-point-modes :rounding-mode ,mode-sym)
+              #+lispworks
+              (system::set-rounding-mode (system::rounding-mode-keyword-to-num ,mode-sym))
               NIL ,@body)
          #+ccl
          (ccl:set-fpu-mode :rounding-mode ,previous)
@@ -169,10 +172,12 @@
          #+mezzano
          (mezzano.runtime::set-fpu-mode :rounding-mode ,previous)
          #+sbcl
-         (sb-int:set-floating-point-modes :rounding-mode ,previous))))
-  #-(or ccl cmucl mezzano sbcl)
+         (sb-int:set-floating-point-modes :rounding-mode ,previous)
+         #+lispworks
+         (system::set-rounding-mode ,previous))))
+  #-(or ccl cmucl mezzano sbcl lispworks)
   (declare (ignore traps))
-  #-(or ccl cmucl mezzano sbcl)
+  #-(or ccl cmucl mezzano sbcl lispworks)
   `(error "Implementation not supported."))
 
 (declaim (inline short-float-bits
