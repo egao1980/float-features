@@ -293,6 +293,7 @@ Supported on:
 * ABCL
 * ALLEGRO
 * CCL
+* CL-AMIGA
 * CLASP
 * CMUCL
 * DOTCL
@@ -309,6 +310,7 @@ Supported on:
 * ABCL
 * ALLEGRO
 * CCL
+* CL-AMIGA
 * CLASP
 * CMUCL
 * DOTCL
@@ -349,6 +351,7 @@ Supported on:
 * ABCL
 * ALLEGRO
 * CCL
+* CL-AMIGA
 * CLASP
 * CMUCL
 * DOTCL
@@ -365,6 +368,7 @@ Supported on:
 * ABCL
 * ALLEGRO
 * CCL
+* CL-AMIGA
 * CLASP
 * CMUCL
 * DOTCL

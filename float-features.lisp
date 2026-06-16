@@ -216,7 +216,9 @@
   (ldb (byte 32 0) (sb-kernel:single-float-bits float))
   #+dotcl
   (dotcl-float:single-float-bits float)
-  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+cl-amiga
+  (clamiga:single-float-bits float)
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn float (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) (unsigned-byte 16)) short-float-bits))
@@ -300,7 +302,9 @@
                (ash (sb-kernel:double-float-high-bits float) 32)))
   #+dotcl
   (dotcl-float:double-float-bits float)
-  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+cl-amiga
+  (clamiga:double-float-bits float)
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn float (error "Implementation not supported.")))
 
 (defun long-float-bits (float)
@@ -339,7 +343,9 @@
    (sb-c::mask-signed-field 32 (the (unsigned-byte 32) bits)))
   #+dotcl
   (dotcl-float:bits-single-float bits)
-  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+cl-amiga
+  (clamiga:bits-single-float bits)
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn bits (error "Implementation not supported.")))
   
 (declaim (ftype (function (T) short-float) bits-short-float))
@@ -423,7 +429,9 @@
    (ldb (byte 32 0) bits))
   #+dotcl
   (dotcl-float:bits-double-float bits)
-  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+cl-amiga
+  (clamiga:bits-double-float bits)
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn bits (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) long-float) bits-long-float))
