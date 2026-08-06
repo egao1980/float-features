@@ -8,6 +8,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -23,6 +24,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -50,6 +52,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -66,6 +69,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -93,6 +97,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -109,6 +114,7 @@ Supported on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -134,6 +140,7 @@ Defaults to MOST-POSITIVE-DOUBLE-FLOAT on unsupported implementations.")
 Supported on:
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -148,6 +155,7 @@ Defaults to MOST-POSITIVE-LONG-FLOAT on unsupported implementations.")
 Supported on:
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS
 * MEZZANO
@@ -266,6 +274,7 @@ Supported (with 32bit short-float = single-float) on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS (64-bit only. on 32-bit lw, short-float is not 16 or 32 bits)
 * SBCL
@@ -286,6 +295,7 @@ Supported on:
 * CCL
 * CLASP
 * CMUCL
+* DOTCL
 * LISPWORKS
 * MEZZANO
 * SBCL
@@ -301,6 +311,7 @@ Supported on:
 * CCL
 * CLASP
 * CMUCL
+* DOTCL
 * LISPWORKS
 * MEZZANO
 * SBCL
@@ -324,6 +335,7 @@ Supported (with 32bit short-float = single-float) on:
 * ALLEGRO
 * CCL
 * CMUCL
+* DOTCL
 * ECL
 * LISPWORKS (64-bit only. on 32-bit lw, short-float is not 16 or 32 bits)
 * SBCL
@@ -339,6 +351,7 @@ Supported on:
 * CCL
 * CLASP
 * CMUCL
+* DOTCL
 * LISPWORKS
 * MEZZANO
 * SBCL
@@ -354,6 +367,7 @@ Supported on:
 * CCL
 * CLASP
 * CMUCL
+* DOTCL
 * LISPWORKS
 * MEZZANO
 * SBCL

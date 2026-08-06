@@ -214,7 +214,9 @@
   (mezzano.extensions:single-float-to-ieee-binary32 float)
   #+sbcl
   (ldb (byte 32 0) (sb-kernel:single-float-bits float))
-  #-(or abcl allegro ccl clasp cmucl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+dotcl
+  (dotcl-float:single-float-bits float)
+  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn float (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) (unsigned-byte 16)) short-float-bits))
@@ -222,7 +224,7 @@
   (declare (ignorable float))
   #+mezzano
   (mezzano.extensions:short-float-to-ieee-binary16 float)
-  #+(or ecl sbcl cmucl allegro ccl
+  #+(or ecl sbcl cmucl allegro ccl dotcl
         (and 64-bit lispworks))
   (let* ((bits (single-float-bits float))
          (sign (ldb (byte 1 31) bits))
@@ -258,7 +260,7 @@
   ;; clisp short-float is 1+8+16
   ;; 32bit lispworks 5+ is 1+8+??, lw4 only has double
   ;; not sure about others?
-  #- (or mezzano ecl sbcl cmucl allegro ccl (and 64-bit lispworks))
+  #- (or mezzano ecl sbcl cmucl allegro ccl dotcl (and 64-bit lispworks))
   (progn float (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) (unsigned-byte 64)) double-float-bits))
@@ -296,10 +298,11 @@
   (ldb (byte 64 0)
        (logior (sb-kernel:double-float-low-bits float)
                (ash (sb-kernel:double-float-high-bits float) 32)))
-  #-(or abcl allegro ccl clasp cmucl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+dotcl
+  (dotcl-float:double-float-bits float)
+  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn float (error "Implementation not supported.")))
 
-(declaim (ftype (function (T) (unsigned-byte 128)) long-float-bits))
 (defun long-float-bits (float)
   (declare (ignorable float))
   #+ecl-float-bit-translations
@@ -334,7 +337,9 @@
   #+sbcl
   (sb-kernel:make-single-float
    (sb-c::mask-signed-field 32 (the (unsigned-byte 32) bits)))
-  #-(or abcl allegro ccl clasp cmucl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+dotcl
+  (dotcl-float:bits-single-float bits)
+  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn bits (error "Implementation not supported.")))
   
 (declaim (ftype (function (T) short-float) bits-short-float))
@@ -342,7 +347,7 @@
   (declare (ignorable bits))
   #+mezzano
   (mezzano.extensions:ieee-binary16-to-short-float bits)
-  #+(or ecl sbcl cmucl allegro ccl (and 64-bit lispworks))
+  #+(or ecl sbcl cmucl allegro ccl dotcl (and 64-bit lispworks))
   (let ((sign (ldb (byte 1 15) bits))
         (exp (ldb (byte 5 10) bits))
         (sig (ldb (byte 10 0) bits)))
@@ -379,7 +384,7 @@
             (logior (ash sign 31)
                     (ash (+ exp #.(+ 127 -15)) 23)
                     (ash sig #.(- 23 10))))))))
-  #-(or allegro ccl cmucl ecl mezzano sbcl (and 64-bit lispworks))
+  #-(or allegro ccl cmucl dotcl ecl mezzano sbcl (and 64-bit lispworks))
   (progn bits (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) double-float) bits-double-float))
@@ -416,7 +421,9 @@
   (sb-kernel:make-double-float
    (sb-c::mask-signed-field 32 (ldb (byte 32 32) (the (unsigned-byte 64) bits)))
    (ldb (byte 32 0) bits))
-  #-(or abcl allegro ccl clasp cmucl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+dotcl
+  (dotcl-float:bits-double-float bits)
+  #-(or abcl allegro ccl clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
   (progn bits (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) long-float) bits-long-float))

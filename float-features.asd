@@ -12,7 +12,7 @@
                (:file "nan")
                (:file "documentation"))
   :in-order-to ((asdf:test-op (asdf:test-op :float-features/tests)))
-  :depends-on (:trivial-features :documentation-utils))
+  :depends-on (:trivial-features :documentation-utils (:feature :dotcl (:require :dotcl-float))))
 
 (asdf:defsystem float-features/tests
   :version "1.0.0"

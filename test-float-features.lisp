@@ -156,7 +156,7 @@
 
 (parachute:define-test rounding-modes
   :compile-at :compile-time
-  (parachute:skip-on (ecl abcl allegro clasp clisp) "not implemented"
+  (parachute:skip-on (ecl abcl allegro clasp clisp dotcl) "not implemented"
     (parachute:is = 4.500000000000001d0 (float-features:with-rounding-mode :positive (add 3.2D0 1.3D0)))
     (parachute:is = 4.5d0 (float-features:with-rounding-mode :negative (add 3.2D0 1.3D0)))
     (parachute:is = 4.5d0 (float-features:with-rounding-mode :nearest (add 3.2D0 1.3D0)))

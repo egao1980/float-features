@@ -10,6 +10,7 @@
   #+sbcl SB-EXT:SHORT-FLOAT-POSITIVE-INFINITY
   #+lispworks 1S++0
   #+allegro (coerce excl:*infinity-single* 'short-float)
+  #+dotcl dotcl-float:+single-float-positive-infinity+
   #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro)
   MOST-POSITIVE-SHORT-FLOAT)
 
@@ -22,6 +23,7 @@
   #+mkcl EXT:SHORT-FLOAT-NEGATIVE-INFINITY
   #+sbcl SB-EXT:SHORT-FLOAT-NEGATIVE-INFINITY
   #+lispworks -1S++0
+  #+dotcl dotcl-float:+single-float-negative-infinity+
   #+allegro (coerce excl:*negative-infinity-single* 'short-float)
   #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro)
   MOST-NEGATIVE-SHORT-FLOAT)
@@ -37,6 +39,7 @@
   #+mkcl MKCL:SINGLE-FLOAT-POSITIVE-INFINITY
   #+sbcl SB-EXT:SINGLE-FLOAT-POSITIVE-INFINITY
   #+lispworks 1F++0
+  #+dotcl dotcl-float:+single-float-positive-infinity+
   #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
   MOST-POSITIVE-SINGLE-FLOAT)
 
@@ -50,6 +53,7 @@
   #+mezzano MEZZANO.EXTENSIONS:SINGLE-FLOAT-NEGATIVE-INFINITY
   #+mkcl MKCL:SINGLE-FLOAT-NEGATIVE-INFINITY
   #+sbcl SB-EXT:SINGLE-FLOAT-NEGATIVE-INFINITY
+  #+dotcl dotcl-float:+single-float-negative-infinity+
   #+lispworks -1F++0
   #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
   MOST-NEGATIVE-SINGLE-FLOAT)
@@ -64,6 +68,7 @@
   #+mezzano MEZZANO.EXTENSIONS:DOUBLE-FLOAT-POSITIVE-INFINITY
   #+mkcl MKCL:DOUBLE-FLOAT-POSITIVE-INFINITY
   #+sbcl SB-EXT:DOUBLE-FLOAT-POSITIVE-INFINITY
+  #+dotcl dotcl-float:+double-float-positive-infinity+
   #+lispworks 1D++0
   #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
   MOST-POSITIVE-DOUBLE-FLOAT)
@@ -77,6 +82,7 @@
   #+ecl EXT:DOUBLE-FLOAT-NEGATIVE-INFINITY
   #+mezzano MEZZANO.EXTENSIONS:DOUBLE-FLOAT-NEGATIVE-INFINITY
   #+mkcl MKCL:DOUBLE-FLOAT-NEGATIVE-INFINITY
+  #+dotcl dotcl-float:+double-float-negative-infinity+
   #+sbcl SB-EXT:DOUBLE-FLOAT-NEGATIVE-INFINITY
   #+lispworks -1D++0
   #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
@@ -88,6 +94,7 @@
   #+cmucl EXTENSIONS:LONG-FLOAT-POSITIVE-INFINITY
   #+ecl EXT:LONG-FLOAT-POSITIVE-INFINITY
   #+mezzano MEZZANO.EXTENSIONS:LONG-FLOAT-POSITIVE-INFINITY
+  #+dotcl dotcl-float:+double-float-positive-infinity+
   #+mkcl EXT:LONG-FLOAT-POSITIVE-INFINITY
   #+sbcl SB-EXT:LONG-FLOAT-POSITIVE-INFINITY
   #+lispworks 1L++0
@@ -101,6 +108,7 @@
   #+ecl EXT:LONG-FLOAT-NEGATIVE-INFINITY
   #+mezzano MEZZANO.EXTENSIONS:LONG-FLOAT-NEGATIVE-INFINITY
   #+mkcl EXT:LONG-FLOAT-NEGATIVE-INFINITY
+  #+dotcl dotcl-float:+double-float-negative-infinity+
   #+sbcl SB-EXT:LONG-FLOAT-NEGATIVE-INFINITY
   #+lispworks -1L++0
   #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
