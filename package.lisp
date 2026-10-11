@@ -35,7 +35,7 @@
   (pushnew :long-floats-are-double-floats *features*))
 
 (labels ((add-feature (bittage type)
-           (pushnew (intern (format NIL "~a-BIT-~aS" bittage type) "KEYWORD") *features*))
+           (pushnew (intern (format NIL "~a-BIT-~aS" bittage (string-upcase type)) "KEYWORD") *features*))
          (test-bittage (float type)
            (let ((exponent-bits (round (log float 2))))
              (cond ((= (ash 1 4) exponent-bits)
