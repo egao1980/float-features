@@ -1,5 +1,5 @@
 (asdf:defsystem float-features
-  :version "1.1.0"
+  :version "1.1.0.1"
   :license "zlib"
   :author "Yukari Hafner <shinmera@tymoon.eu>"
   :maintainer "Yukari Hafner <shinmera@tymoon.eu>"
