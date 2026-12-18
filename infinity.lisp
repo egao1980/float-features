@@ -11,7 +11,8 @@
   #+lispworks 1S++0
   #+allegro (coerce excl:*infinity-single* 'short-float)
   #+dotcl dotcl-float:+single-float-positive-infinity+
-  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro)
+  #+miser miser-ext:single-float-positive-infinity
+  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro miser)
   MOST-POSITIVE-SHORT-FLOAT)
 
 (defconstant SHORT-FLOAT-NEGATIVE-INFINITY
@@ -25,7 +26,8 @@
   #+lispworks -1S++0
   #+dotcl dotcl-float:+single-float-negative-infinity+
   #+allegro (coerce excl:*negative-infinity-single* 'short-float)
-  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro)
+  #+miser miser-ext:single-float-negative-infinity
+  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks allegro miser)
   MOST-NEGATIVE-SHORT-FLOAT)
 
 (defconstant SINGLE-FLOAT-POSITIVE-INFINITY
@@ -40,7 +42,8 @@
   #+sbcl SB-EXT:SINGLE-FLOAT-POSITIVE-INFINITY
   #+lispworks 1F++0
   #+dotcl dotcl-float:+single-float-positive-infinity+
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:single-float-positive-infinity
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-POSITIVE-SINGLE-FLOAT)
 
 (defconstant SINGLE-FLOAT-NEGATIVE-INFINITY
@@ -55,7 +58,8 @@
   #+sbcl SB-EXT:SINGLE-FLOAT-NEGATIVE-INFINITY
   #+dotcl dotcl-float:+single-float-negative-infinity+
   #+lispworks -1F++0
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:single-float-negative-infinity
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-NEGATIVE-SINGLE-FLOAT)
 
 (defconstant DOUBLE-FLOAT-POSITIVE-INFINITY
@@ -70,7 +74,8 @@
   #+sbcl SB-EXT:DOUBLE-FLOAT-POSITIVE-INFINITY
   #+dotcl dotcl-float:+double-float-positive-infinity+
   #+lispworks 1D++0
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:double-float-positive-infinity
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-POSITIVE-DOUBLE-FLOAT)
 
 (defconstant DOUBLE-FLOAT-NEGATIVE-INFINITY
@@ -85,7 +90,8 @@
   #+dotcl dotcl-float:+double-float-negative-infinity+
   #+sbcl SB-EXT:DOUBLE-FLOAT-NEGATIVE-INFINITY
   #+lispworks -1D++0
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:double-float-negative-infinity
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-NEGATIVE-DOUBLE-FLOAT)
 
 (defconstant LONG-FLOAT-POSITIVE-INFINITY
@@ -98,7 +104,8 @@
   #+mkcl EXT:LONG-FLOAT-POSITIVE-INFINITY
   #+sbcl SB-EXT:LONG-FLOAT-POSITIVE-INFINITY
   #+lispworks 1L++0
-  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:double-float-positive-infinity
+  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-POSITIVE-LONG-FLOAT)
 
 (defconstant LONG-FLOAT-NEGATIVE-INFINITY
@@ -111,5 +118,6 @@
   #+dotcl dotcl-float:+double-float-negative-infinity+
   #+sbcl SB-EXT:LONG-FLOAT-NEGATIVE-INFINITY
   #+lispworks -1L++0
-  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks)
+  #+miser miser-ext:double-float-negative-infinity
+  #-(or ccl clasp cmucl ecl mezzano mkcl sbcl lispworks miser)
   MOST-NEGATIVE-LONG-FLOAT)

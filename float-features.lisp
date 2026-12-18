@@ -16,7 +16,8 @@
   #+ecl (ext:float-infinity-p float)
   #+mezzano (mezzano.extensions:float-infinity-p float)
   #+sbcl (sb-ext:float-infinity-p float)
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano sbcl)
+  #+miser (miser-ext:float-infinity-p float)
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano sbcl miser)
   (etypecase float
     (short-float (or (= float SHORT-FLOAT-NEGATIVE-INFINITY)
                      (= float SHORT-FLOAT-POSITIVE-INFINITY)))
@@ -38,7 +39,8 @@
   #+mezzano (mezzano.extensions:float-nan-p float)
   #+sbcl (sb-ext:float-nan-p float)
   #+lispworks (sys::nan-p float)
-  #-(or abcl allegro ccl clasp cmucl ecl mezzano sbcl lispworks)
+  #+miser (miser-ext:float-nan-p float)
+  #-(or abcl allegro ccl clasp cmucl ecl mezzano sbcl lispworks miser)
   (/= float float))
 
 (defmacro with-float-traps-masked (traps &body body)
@@ -122,9 +124,12 @@
     #+sbcl
     `(sb-int:with-float-traps-masked #+x86 ,traps #-x86 ,(remove :denormalized-operand traps)
        ,@body)
-    #-(or abcl ccl clasp clisp cmucl ecl mezzano sbcl)
+    #+miser
+    `(miser-ext:with-float-traps-masked ,traps
+       ,@body)
+    #-(or abcl ccl clasp clisp cmucl ecl mezzano sbcl miser)
     (declare (ignore traps))
-    #-(or abcl ccl clasp clisp cmucl ecl mezzano sbcl)
+    #-(or abcl ccl clasp clisp cmucl ecl mezzano sbcl miser)
     `(progn ,@body)))
 
 (defmacro with-rounding-mode (mode &body body)
@@ -218,7 +223,9 @@
   (dotcl-float:single-float-bits float)
   #+cl-amiga
   (clamiga:single-float-bits float)
-  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+miser
+  (ldb (byte 32 0) (miser-ext:single-float-bits float))
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl miser)
   (progn float (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) (unsigned-byte 16)) short-float-bits))
@@ -226,7 +233,7 @@
   (declare (ignorable float))
   #+mezzano
   (mezzano.extensions:short-float-to-ieee-binary16 float)
-  #+(or ecl sbcl cmucl allegro ccl dotcl
+  #+(or ecl sbcl cmucl allegro ccl dotcl miser
         (and 64-bit lispworks))
   (let* ((bits (single-float-bits float))
          (sign (ldb (byte 1 31) bits))
@@ -262,7 +269,7 @@
   ;; clisp short-float is 1+8+16
   ;; 32bit lispworks 5+ is 1+8+??, lw4 only has double
   ;; not sure about others?
-  #- (or mezzano ecl sbcl cmucl allegro ccl dotcl (and 64-bit lispworks))
+  #- (or mezzano ecl sbcl cmucl allegro ccl dotcl miser (and 64-bit lispworks))
   (progn float (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) (unsigned-byte 64)) double-float-bits))
@@ -304,7 +311,9 @@
   (dotcl-float:double-float-bits float)
   #+cl-amiga
   (clamiga:double-float-bits float)
-  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+miser
+  (ldb (byte 64 0) (miser-ext:double-float-bits float))
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl miser)
   (progn float (error "Implementation not supported.")))
 
 (defun long-float-bits (float)
@@ -345,7 +354,9 @@
   (dotcl-float:bits-single-float bits)
   #+cl-amiga
   (clamiga:bits-single-float bits)
-  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+miser
+  (miser-ext:make-single-float (if (logbitp 31 bits) (- bits #x100000000) bits))
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl miser)
   (progn bits (error "Implementation not supported.")))
   
 (declaim (ftype (function (T) short-float) bits-short-float))
@@ -353,7 +364,7 @@
   (declare (ignorable bits))
   #+mezzano
   (mezzano.extensions:ieee-binary16-to-short-float bits)
-  #+(or ecl sbcl cmucl allegro ccl dotcl (and 64-bit lispworks))
+  #+(or ecl sbcl cmucl allegro ccl dotcl miser (and 64-bit lispworks))
   (let ((sign (ldb (byte 1 15) bits))
         (exp (ldb (byte 5 10) bits))
         (sig (ldb (byte 10 0) bits)))
@@ -390,7 +401,7 @@
             (logior (ash sign 31)
                     (ash (+ exp #.(+ 127 -15)) 23)
                     (ash sig #.(- 23 10))))))))
-  #-(or allegro ccl cmucl dotcl ecl mezzano sbcl (and 64-bit lispworks))
+  #-(or allegro ccl cmucl dotcl ecl mezzano sbcl miser (and 64-bit lispworks))
   (progn bits (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) double-float) bits-double-float))
@@ -431,7 +442,11 @@
   (dotcl-float:bits-double-float bits)
   #+cl-amiga
   (clamiga:bits-double-float bits)
-  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl)
+  #+miser
+  (let ((high (ldb (byte 32 32) bits)))
+    (miser-ext:make-double-float (if (logbitp 31 high) (- high #x100000000) high)
+                                 (ldb (byte 32 0) bits)))
+  #-(or abcl allegro ccl cl-amiga clasp cmucl dotcl ecl-float-bit-translations lispworks mezzano sbcl miser)
   (progn bits (error "Implementation not supported.")))
 
 (declaim (ftype (function (T) long-float) bits-long-float))

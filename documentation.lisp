@@ -12,6 +12,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -28,6 +29,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -56,6 +58,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -73,6 +76,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -101,6 +105,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -118,6 +123,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -144,6 +150,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -159,6 +166,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * MKCL
 * SBCL
 
@@ -186,6 +194,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to comparing against the individual constants on unsupported
@@ -202,6 +211,7 @@ Supported on:
 * ECL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to returning NIL on unsupported implementations.")
@@ -236,6 +246,7 @@ Supported on:
 * CMUCL T
 * ECL (:underflow :overflow :inexact :invalid :divide-by-zero)
 * MEZZANO T
+* MISER (:overflow :invalid :divide-by-zero)
 * SBCL T
 
 Defaults to a progn on unsupported implementations and ignores
@@ -277,6 +288,7 @@ Supported (with 32bit short-float = single-float) on:
 * DOTCL
 * ECL
 * LISPWORKS (64-bit only. on 32-bit lw, short-float is not 16 or 32 bits)
+* MISER
 * SBCL
 
 On platforms with 32-bit short-float, low bits of significand are
@@ -299,6 +311,7 @@ Supported on:
 * DOTCL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
@@ -316,6 +329,7 @@ Supported on:
 * DOTCL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
@@ -340,6 +354,7 @@ Supported (with 32bit short-float = single-float) on:
 * DOTCL
 * ECL
 * LISPWORKS (64-bit only. on 32-bit lw, short-float is not 16 or 32 bits)
+* MISER
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
@@ -357,6 +372,7 @@ Supported on:
 * DOTCL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")
@@ -374,6 +390,7 @@ Supported on:
 * DOTCL
 * LISPWORKS
 * MEZZANO
+* MISER
 * SBCL
 
 Defaults to signalling an error on unsupported implementations.")

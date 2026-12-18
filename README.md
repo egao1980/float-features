@@ -11,6 +11,7 @@ The following implementations are currently partially or entirely supported:
 * cmucl
 * ecl
 * mezzano
+* miser
 * mkcl
 * sbcl
 * lispworks
